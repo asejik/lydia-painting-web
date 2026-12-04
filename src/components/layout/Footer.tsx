@@ -88,15 +88,16 @@ export default function Footer() {
           <p className="font-sans text-xs text-slate-500 text-center md:text-left">
             &copy; {currentYear} Lydia Painting Company LLC. All rights reserved.
           </p>
-        </div>
 
-        {/* Developer Credit */}
-        <p className="mt-6 flex items-center justify-center gap-0.5 font-sans text-xs text-slate-400">
-          Website developed by
-          <a href="https://asejik.com" target="_blank" rel="noopener">
-            <img src="/asejik-logo-on-dark.svg" alt="Asejik" className="h-7 w-auto" />
-          </a>
-        </p>
+          {/* Developer Credit */}
+          {/* md:mr-20 keeps the logo clear of the fixed scroll-to-top button */}
+          <p className="flex items-center gap-0.5 md:mr-20 font-sans text-xs text-slate-400">
+            Website developed by
+            <a href="https://asejik.com" target="_blank" rel="noopener">
+              <img src="/asejik-logo-on-dark.svg" alt="Asejik" className="h-7 w-auto" />
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
