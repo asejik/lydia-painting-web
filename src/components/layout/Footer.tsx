@@ -89,6 +89,14 @@ export default function Footer() {
             &copy; {currentYear} Lydia Painting Company LLC. All rights reserved.
           </p>
         </div>
+
+        {/* Developer Credit */}
+        <p className="mt-6 flex items-center justify-center gap-0.5 font-sans text-xs text-slate-400">
+          Website developed by
+          <a href="https://asejik.com" target="_blank" rel="noopener">
+            <img src="/asejik-logo-on-dark.svg" alt="Asejik" className="h-7 w-auto" />
+          </a>
+        </p>
       </div>
     </footer>
   );
