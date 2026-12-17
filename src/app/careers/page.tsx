@@ -21,6 +21,9 @@ import { openPositions } from "@/data/careers";
 import { submitForm } from "@/lib/submitForm";
 import FormGuard from "@/components/ui/FormGuard";
 
+const TALENT_POOL = "General Talent Pool / Future Openings";
+const hasOpenings = openPositions.length > 0;
+
 export default function CareersPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -29,7 +32,7 @@ export default function CareersPage() {
     name: "",
     email: "",
     phone: "",
-    position: openPositions[0]?.title || "Social Media Assistant (Remote)",
+    position: openPositions[0]?.title || TALENT_POOL,
     resumeLink: "",
     message: ""
   });
@@ -44,7 +47,7 @@ export default function CareersPage() {
         name: "",
         email: "",
         phone: "",
-        position: openPositions[0]?.title || "",
+        position: openPositions[0]?.title || TALENT_POOL,
         resumeLink: "",
         message: ""
       });
@@ -110,13 +113,31 @@ export default function CareersPage() {
               <div>
                 <h3 className="text-2xl font-heading font-bold text-brand-navy">Open Positions</h3>
                 <p className="text-xs sm:text-sm text-slate-500 font-sans mt-0.5">
-                  Click on an open position to view the full job description and requirements.
+                  {hasOpenings
+                    ? "Click on an open position to view the full job description and requirements."
+                    : "There are no open positions at the moment."}
                 </p>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-orange/10 text-brand-orange">
-                {openPositions.length} {openPositions.length === 1 ? "Role" : "Roles"} Open
-              </span>
+              {hasOpenings && (
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-orange/10 text-brand-orange">
+                  {openPositions.length} {openPositions.length === 1 ? "Role" : "Roles"} Open
+                </span>
+              )}
             </div>
+
+            {!hasOpenings && (
+              <div className="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs">
+                <div className="flex items-start gap-3">
+                  <Briefcase className="w-5 h-5 text-brand-orange shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-heading font-bold text-lg text-brand-navy">No open positions right now</h4>
+                    <p className="text-sm text-slate-600 font-sans mt-1 leading-relaxed">
+                      We aren&apos;t hiring for any roles at the moment, but we&apos;re always glad to hear from talented people. Send your details through the form and we&apos;ll keep them on file for future openings.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="space-y-4">
               {openPositions.map((job) => (
@@ -171,6 +192,7 @@ export default function CareersPage() {
             </div>
 
             {/* General Talent Pool Notice */}
+            {hasOpenings && (
             <div className="mt-8 p-5 bg-slate-100/80 rounded-xl border border-slate-200">
               <div className="flex items-start gap-3">
                 <Briefcase className="w-5 h-5 text-brand-navy shrink-0 mt-0.5" />
@@ -182,13 +204,16 @@ export default function CareersPage() {
                 </div>
               </div>
             </div>
+            )}
           </div>
 
           {/* Quick Application Form (5 cols) */}
           <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-2xl shadow-xl border border-slate-200 sticky lg:top-24">
             <h3 className="text-xl font-heading font-bold text-brand-navy mb-2">Quick Application</h3>
             <p className="text-xs text-slate-500 font-sans mb-6">
-              Submit your information directly, or click the position card to review the complete job description first.
+              {hasOpenings
+                ? "Submit your information directly, or click the position card to review the complete job description first."
+                : "Submit your information to join our talent pool for future openings."}
             </p>
 
             {isSubmitted ? (
@@ -254,9 +279,7 @@ export default function CareersPage() {
                         {p.title}
                       </option>
                     ))}
-                    <option value="General Talent Pool / Future Openings">
-                      General Talent Pool / Future Openings
-                    </option>
+                    <option value={TALENT_POOL}>{TALENT_POOL}</option>
                   </select>
                 </div>
 

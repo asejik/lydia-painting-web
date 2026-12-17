@@ -49,7 +49,9 @@ export interface JobPosition {
   isOpen: boolean;
 }
 
-export const openPositions: JobPosition[] = [
+// Every job ever listed. Set isOpen to false to close a role (its page then
+// redirects to /careers) and back to true to reopen it.
+export const positions: JobPosition[] = [
   {
     id: "social-media-assistant",
     slug: "social-media-assistant",
@@ -172,7 +174,7 @@ export const openPositions: JobPosition[] = [
       linkHelp: "Provide a publicly accessible link to your portfolio, reels, or Google Drive folder.",
       messagePlaceholder: "Briefly highlight your experience with social media management, content creation, and tools..."
     },
-    isOpen: true
+    isOpen: false
   },
   {
     id: "junior-accountant",
@@ -297,10 +299,12 @@ export const openPositions: JobPosition[] = [
       linkHelp: "Provide a publicly accessible link to your resume (Google Drive, Dropbox or LinkedIn).",
       messagePlaceholder: "Briefly describe your accounting experience (AR/AP, reconciliations, job costing) and the systems you have used..."
     },
-    isOpen: true
+    isOpen: false
   }
 ];
 
+export const openPositions = positions.filter((job) => job.isOpen);
+
 export function getJobBySlug(slug: string): JobPosition | undefined {
-  return openPositions.find((job) => job.slug === slug);
+  return positions.find((job) => job.slug === slug);
 }

@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -19,7 +19,7 @@ import {
   Zap,
   Globe
 } from "lucide-react";
-import { openPositions, getJobBySlug } from "@/data/careers";
+import { positions, getJobBySlug } from "@/data/careers";
 import JobApplicationForm from "@/components/careers/JobApplicationForm";
 import ShareJobButtons from "@/components/careers/ShareJobButtons";
 
@@ -27,8 +27,9 @@ interface JobPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Closed roles are still generated so their old links redirect instead of 404ing
 export async function generateStaticParams() {
-  return openPositions.map((job) => ({
+  return positions.map((job) => ({
     slug: job.slug,
   }));
 }
@@ -60,6 +61,10 @@ export default async function JobDetailPage({ params }: JobPageProps) {
 
   if (!job) {
     notFound();
+  }
+
+  if (!job.isOpen) {
+    redirect("/careers");
   }
 
   return (
